@@ -1,110 +1,161 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Penalty Kings Ultra Power</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial Black,Arial;background:#020617;color:#fff;text-align:center;overflow-x:hidden}
+*{box-sizing:border-box}body{margin:0;font-family:Arial Black,Arial;background:#020617;color:#fff;text-align:center;overflow-x:hidden;touch-action:none}
 body.aura{animation:shake .12s infinite;background:radial-gradient(circle,#713f12,#020617 65%)}
 @keyframes shake{0%{transform:translate(1px,0)}50%{transform:translate(-2px,1px)}100%{transform:translate(1px,-1px)}}
-.top{background:linear-gradient(90deg,#7c3aed,#0ea5e9,#f97316,#facc15);padding:16px}
-.top h1{margin:0;font-size:40px;text-shadow:4px 4px #000}.top p{font-family:Arial;font-weight:bold;margin:4px}
-.board{display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
-.pill{background:#111827;border:2px solid #facc15;border-radius:999px;padding:9px 15px;font-size:14px}
-.powerWrap{max-width:700px;margin:0 auto 12px;padding:0 16px}
-.powerBar{height:26px;background:#1f2937;border:3px solid #fff;border-radius:999px;overflow:hidden}
+.top{background:linear-gradient(90deg,#7c3aed,#0ea5e9,#f97316,#facc15);padding:14px}
+.top h1{margin:0;font-size:38px;text-shadow:4px 4px #000}.top p{font-family:Arial;font-weight:bold;margin:4px;font-size:13px}
+.board{display:flex;justify-content:center;gap:7px;padding:10px;flex-wrap:wrap}
+.pill{background:#111827;border:2px solid #facc15;border-radius:999px;padding:8px 13px;font-size:13px}
+.powerWrap{max-width:700px;margin:0 auto 10px;padding:0 16px}
+.powerBar{height:24px;background:#1f2937;border:3px solid #fff;border-radius:999px;overflow:hidden}
 #power{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#a855f7,#facc15,#ef4444);transition:width .5s}
-.stadium{position:relative;max-width:900px;margin:auto;height:500px;background:linear-gradient(#312e81 0 28%,#15803d 28%,#14532d);overflow:hidden;border-top:6px solid #fff;border-bottom:6px solid #fff}
-.crowd{position:absolute;top:0;left:0;right:0;height:125px;background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/22px 18px,radial-gradient(circle,#facc15 2px,transparent 3px) 10px 8px/26px 20px,#1e1b4b}
-.goal{position:absolute;top:110px;left:50%;transform:translateX(-50%);width:min(640px,94%);height:250px;border:10px solid #fff;border-bottom:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.5) 39px 40px),repeating-linear-gradient(transparent 0 38px,rgba(255,255,255,.5) 39px 40px),rgba(56,189,248,.15);box-shadow:0 0 45px #38bdf8}
-.keeper{position:absolute;top:190px;left:50%;transform:translateX(-50%);font-size:96px;transition:all .4s;z-index:3;filter:drop-shadow(0 0 18px #a855f7)}
-.ball{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-size:62px;transition:all .5s;z-index:5;filter:drop-shadow(0 0 18px #facc15)}
-.auraBall{filter:drop-shadow(0 0 28px #facc15) drop-shadow(0 0 45px #f97316)}
-.spot{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:150px;height:24px;background:#fff;border-radius:50%}
-.msg{font-size:29px;min-height:72px;margin:16px 10px;text-shadow:2px 2px #000}
-button{background:linear-gradient(#facc15,#ea580c);color:#111;border:3px solid #fff;padding:16px 20px;margin:6px;border-radius:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 7px 0 #431407}
+.stadium{position:relative;max-width:900px;margin:auto;height:520px;background:repeating-linear-gradient(90deg,#15803d 0 70px,#166534 70px 140px);overflow:hidden;border-top:6px solid #fff;border-bottom:6px solid #fff;cursor:crosshair}
+.crowd{position:absolute;top:0;left:0;right:0;height:118px;background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/22px 18px,radial-gradient(circle,#facc15 2px,transparent 3px) 10px 8px/26px 20px,#1e1b4b;z-index:1}
+.ads{position:absolute;top:118px;left:0;right:0;height:30px;background:linear-gradient(90deg,#0ea5e9,#7c3aed,#ea580c,#22c55e);font-size:15px;line-height:30px;letter-spacing:2px;z-index:1}
+.goal{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:min(640px,94%);height:235px;border:10px solid #fff;border-bottom:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.5) 39px 40px),repeating-linear-gradient(transparent 0 38px,rgba(255,255,255,.5) 39px 40px),rgba(56,189,248,.14);box-shadow:0 0 45px #38bdf8;z-index:2}
+.zone{position:absolute;width:54px;height:54px;border:3px dashed rgba(250,204,21,.85);border-radius:50%;z-index:2;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.55}}
+.keeper{position:absolute;top:215px;left:50%;transform:translateX(-50%);font-size:92px;transition:all .42s;z-index:4;filter:drop-shadow(0 0 18px #a855f7);pointer-events:none}
+.ball{position:absolute;bottom:38px;left:50%;transform:translate(-50%,0);font-size:64px;z-index:6;filter:drop-shadow(0 0 18px #facc15);pointer-events:none}
+.spot{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:150px;height:24px;background:#fff;border-radius:50%;z-index:3}
+#trail{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hint{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);padding:8px 16px;border-radius:999px;font-size:14px;z-index:7;pointer-events:none;white-space:nowrap}
+.msg{font-size:27px;min-height:66px;margin:14px 10px;text-shadow:2px 2px #000}
+button{background:linear-gradient(#38bdf8,#7c3aed);color:#fff;border:3px solid #fff;padding:14px 17px;margin:5px;border-radius:15px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #1e1b4b}
 button:disabled{opacity:.35}
-.powerBtn{background:linear-gradient(#38bdf8,#7c3aed);color:#fff}
 .confetti{position:fixed;top:-20px;font-size:30px;animation:fall 2.2s linear forwards;z-index:99}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.foot{padding:24px;font-family:Arial;color:#cbd5e1}
+.foot{padding:22px;font-family:Arial;color:#cbd5e1}
 </style></head><body>
-<div class="top"><h1>👑 PENALTY KINGS ⚡</h1><p>ULTRA POWER EDITION • Charge your aura • Unleash special shots</p></div>
+<div class="top"><h1>👑 PENALTY KINGS ⚡</h1><p>ULTRA POWER EDITION • Draw your shot • Curve it like a King</p></div>
 <div class="board">
 <div class="pill">⚽ <span id="goals">0</span></div><div class="pill">🎯 <span id="shots">0</span>/5</div>
 <div class="pill">🔥 Streak <span id="streak">0</span></div><div class="pill">🪙 <span id="coins">0</span></div>
 <div class="pill">🏆 Best <span id="best">0</span>/5</div><div class="pill" id="form">🧍 Base Form</div>
 </div>
 <div class="powerWrap"><div>⚡ POWER <span id="powerText">0</span>%</div><div class="powerBar"><div id="power"></div></div></div>
-<div class="stadium"><div class="crowd"></div><div class="goal"></div>
-<div class="keeper" id="keeper">🧍‍♂️🧤</div><div class="spot"></div><div class="ball" id="ball">⚽</div></div>
-<div class="msg" id="msg">Charge your power, King 👑 Choose a corner!</div>
-<div id="btns">
-<button onclick="shoot('Left')">⬅ TOP LEFT</button>
-<button onclick="shoot('Middle')">⬆ MIDDLE</button>
-<button onclick="shoot('Right')">TOP RIGHT ➡</button><br>
-<button class="powerBtn" id="kameBtn" onclick="special('kame')" disabled>🔵 KAME BLAST (50%)</button>
-<button class="powerBtn" id="ultraBtn" onclick="special('ultra')" disabled>🌌 ULTRA INSTINCT (80%)</button>
-<button class="powerBtn" id="spiritBtn" onclick="special('spirit')" disabled>💥 SPIRIT BOMB (100%)</button>
-</div><div id="end"></div>
-<div class="foot">Penalty Kings Ultra Power • Score 5/5 to become Ultra King 👑</div>
+
+<div class="stadium" id="stadium">
+<div class="crowd"></div><div class="ads">PENALTY KINGS ⚡ ULTRA POWER 👑 PENALTY KINGS</div>
+<div class="goal" id="goal"></div>
+<div class="zone" style="top:158px;left:8%"></div><div class="zone" style="top:158px;right:8%"></div>
+<div class="keeper" id="keeper">🧍‍♂️🧤</div>
+<canvas id="trail"></canvas>
+<div class="hint" id="hint">👆 SWIPE FROM BALL TO GOAL</div>
+<div class="spot"></div><div class="ball" id="ball">⚽</div>
+</div>
+
+<div class="msg" id="msg">Draw your shot, King 👑 Swipe up to a corner!</div>
+<div id="powers">
+<button id="kameBtn" onclick="special('kame')" disabled>🔵 KAME BLAST 50%</button>
+<button id="ultraBtn" onclick="special('ultra')" disabled>🌌 ULTRA 80%</button>
+<button id="spiritBtn" onclick="special('spirit')" disabled>💥 SPIRIT BOMB 100%</button>
+</div>
+<div id="end"></div>
+<div class="foot">Tip: Fast swipe = power shot • Curved swipe = curve bonus • Top corner = bonus coins</div>
+
 <script>
 let goals=0,shots=0,streak=0,coins=0,power=0,busy=false,armed=null;
-let best=localStorage.getItem('pkUltraBest')||0;document.getElementById('best').textContent=best;
-function sound(f){try{let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.35);o.stop(a.currentTime+.35)}catch(e){}}
+let best=localStorage.getItem('pkUltraBest')||0;bestEl=document.getElementById('best');bestEl.textContent=best;
+const stadium=document.getElementById('stadium'),canvas=document.getElementById('trail'),ctx=canvas.getContext('2d');
+const ball=document.getElementById('ball'),keeper=document.getElementById('keeper'),msg=document.getElementById('msg'),hint=document.getElementById('hint');
+function resize(){canvas.width=stadium.clientWidth;canvas.height=stadium.clientHeight}resize();addEventListener('resize',resize);
+function sound(f){try{let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.14;o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.35);o.stop(a.currentTime+.35)}catch(e){}}
 function confetti(){for(let i=0;i<60;i++){let c=document.createElement('div');c.className='confetti';c.textContent=['🎉','⚡','🔥','👑','💥','⭐'][i%6];c.style.left=Math.random()*100+'vw';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 function update(){
- goalsEl.textContent=goals;shotsEl.textContent=shots;streakEl.textContent=streak;coinsEl.textContent=coins;
- powerEl.style.width=power+'%';powerText.textContent=power;
+ document.getElementById('goals').textContent=goals;document.getElementById('shots').textContent=shots;
+ document.getElementById('streak').textContent=streak;document.getElementById('coins').textContent=coins;
+ document.getElementById('power').style.width=power+'%';document.getElementById('powerText').textContent=power;
  kameBtn.disabled=power<50||busy;ultraBtn.disabled=power<80||busy;spiritBtn.disabled=power<100||busy;
- let form=power>=100?'💥 SPIRIT FORM':power>=80?'🌌 ULTRA INSTINCT':power>=50?'🟡 SUPER AURA':power>=25?'⚡ Charging...':'🧍 Base Form';
- document.getElementById('form').textContent=form;
+ document.getElementById('form').textContent=power>=100?'💥 SPIRIT FORM':power>=80?'🌌 ULTRA INSTINCT':power>=50?'🟡 SUPER AURA':power>=25?'⚡ Charging...':'🧍 Base Form';
  document.body.classList.toggle('aura',power>=50);
- ball.classList.toggle('auraBall',power>=25);
 }
-const goalsEl=document.getElementById('goals'),shotsEl=document.getElementById('shots'),streakEl=document.getElementById('streak'),coinsEl=document.getElementById('coins'),powerEl=document.getElementById('power'),powerText=document.getElementById('powerText'),ball=document.getElementById('ball'),keeper=document.getElementById('keeper'),msg=document.getElementById('msg');
 const kameBtn=document.getElementById('kameBtn'),ultraBtn=document.getElementById('ultraBtn'),spiritBtn=document.getElementById('spiritBtn');
 function special(type){
  armed=type;
- if(type==='kame'){power-=50;ball.textContent='🔵⚽';msg.textContent='🔵 KAME BLAST ARMED! Choose corner, unstoppable!';sound(880)}
- if(type==='ultra'){power-=80;ball.textContent='🌌⚽';msg.textContent='🌌 ULTRA INSTINCT! Keeper will dive wrong way!';sound(1200)}
- if(type==='spirit'){power=0;ball.textContent='💥⚽';msg.textContent='💥 SPIRIT BOMB ARMED! This one explodes the net!';sound(500)}
- update();
+ if(type==='kame'){power-=50;ball.textContent='🔵⚽';msg.textContent='🔵 KAME BLAST ARMED! Now draw your shot!'}
+ if(type==='ultra'){power-=80;ball.textContent='🌌⚽';msg.textContent='🌌 ULTRA INSTINCT! Draw, keeper dives wrong!'}
+ if(type==='spirit'){power=0;ball.textContent='💥⚽';msg.textContent='💥 SPIRIT BOMB ARMED! Draw and explode net!'}
+ sound(1000);update();
 }
-function shoot(choice){
- if(busy||shots>=5)return;busy=true;update();sound(300);
- const opts=['Left','Middle','Right'];
- let keeperChoice=opts[Math.floor(Math.random()*3)];
- if(armed==='ultra'||armed==='spirit'){keeperChoice=opts.find(x=>x!==choice)}
- const x={Left:'22%',Middle:'50%',Right:'78%'};
- keeper.style.left=x[keeperChoice];
- keeper.style.transform='translateX(-50%) rotate('+(keeperChoice==='Left'?-40:keeperChoice==='Right'?40:0)+'deg)';
+let drawing=false,points=[],startTime=0;
+function pos(e){let r=stadium.getBoundingClientRect();let t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}
+stadium.addEventListener('pointerdown',e=>{
+ if(busy||shots>=5)return;drawing=true;points=[pos(e)];startTime=Date.now();hint.style.display='none';
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+});
+stadium.addEventListener('pointermove',e=>{
+ if(!drawing)return;let p=pos(e);points.push(p);
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.lineWidth=7;ctx.lineCap='round';ctx.shadowBlur=18;ctx.shadowColor='#facc15';
+ ctx.strokeStyle=armed==='spirit'?'#ef4444':armed==='kame'?'#38bdf8':armed==='ultra'?'#c084fc':'#facc15';
+ ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+ points.forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.stroke();
+});
+stadium.addEventListener('pointerup',e=>{
+ if(!drawing)return;drawing=false;
+ if(points.length<4){msg.textContent='Swipe longer bro 👆 Ball to goal!';return}
+ shoot(points);
+});
+function shoot(pts){
+ busy=true;update();sound(320);
+ let end=pts[pts.length-1],start=pts[0];
+ let duration=Math.max(80,Date.now()-startTime);
+ let distance=Math.hypot(end.x-start.x,end.y-start.y);
+ let speed=distance/duration; // fast swipe harder to save
+ // curve: middle point distance from straight line
+ let mid=pts[Math.floor(pts.length/2)];
+ let curve=Math.abs(mid.x-(start.x+end.x)/2);
+ let isCurve=curve>35;
+ let W=stadium.clientWidth;
+ let targetX=Math.max(35,Math.min(W-35,end.x));
+ let targetY=Math.max(155,Math.min(380,end.y));
+ let zone=targetX<W*.38?'Left':targetX>W*.62?'Right':'Middle';
+ let topBin=targetY<215&&(zone!=='Middle');
+ let opts=['Left','Middle','Right'];
+ let keeperZone=opts[Math.floor(Math.random()*3)];
+ if(armed==='ultra'||armed==='spirit')keeperZone=opts.find(x=>x!==zone);
+ // fast + curve can beat keeper even if he guesses right
+ let keeperSaves=keeperZone===zone&&!armed&&speed<1.15&&!isCurve;
+ let kx={Left:'22%',Middle:'50%',Right:'78%'}[keeperZone];
+ keeper.style.left=kx;keeper.style.transform='translateX(-50%) rotate('+(keeperZone==='Left'?-40:keeperZone==='Right'?40:0)+'deg)';
  keeper.textContent='🤾‍♂️🧤';
- ball.style.left=x[choice];ball.style.bottom='320px';ball.style.fontSize='38px';ball.style.transform='translateX(-50%) rotate(720deg)';
+ ball.style.transition='all .48s cubic-bezier(.2,.8,.3,1)';
+ ball.style.left=targetX+'px';ball.style.bottom=(stadium.clientHeight-targetY-30)+'px';
+ ball.style.fontSize='36px';ball.style.transform='translateX(-50%) rotate(720deg)';
  shots++;
  setTimeout(()=>{
-  let scored=armed?true:choice!==keeperChoice;
+  let scored=!keeperSaves;
   if(scored){
-   goals++;streak++;power=Math.min(100,power+25+(streak*5));coins+=100*streak;
-   msg.textContent=armed==='spirit'?'💥💥 SPIRIT BOMB GOAL!!! Stadium exploded!':armed==='kame'?'🔵 KAME BLAST GOAL!!! Keeper had no chance!':armed==='ultra'?'🌌 ULTRA INSTINCT GOAL!!! Too fast!':'⚽🔥 GOAL! Power charging...';
-   sound(1000);confetti();
+   goals++;streak++;power=Math.min(100,power+25+streak*5);
+   let bonus=100*streak+(topBin?150:0)+(isCurve?100:0)+(speed>1.15?50:0);
+   coins+=bonus;
+   msg.textContent=(armed==='spirit'?'💥 SPIRIT BOMB GOAL!!!':armed==='kame'?'🔵 KAME BLAST GOAL!!!':armed==='ultra'?'🌌 ULTRA GOAL!!!':topBin?'🎯 TOP BINS GOAL!!!':isCurve?'🌀 CURVE GOAL!!!':'⚽🔥 GOAL!!!')+' +'+bonus+' coins';
+   sound(1050);confetti();
   }else{
-   streak=0;power=Math.max(0,power-15);coins+=10;
-   msg.textContent='🧤 SAVED! Keeper stole your power!';ball.textContent='💥';sound(160);
+   streak=0;power=Math.max(0,power-15);coins+=10;ball.textContent='💥';
+   msg.textContent='🧤 SAVED! Swipe faster or curve it next time!';sound(160);
   }
   armed=null;update();
   setTimeout(()=>{
+   ctx.clearRect(0,0,canvas.width,canvas.height);
    keeper.style.left='50%';keeper.style.transform='translateX(-50%)';keeper.textContent='🧍‍♂️🧤';
-   ball.style.left='50%';ball.style.bottom='40px';ball.style.fontSize='62px';ball.style.transform='translateX(-50%)';ball.textContent='⚽';
+   ball.style.transition='all .3s';ball.style.left='50%';ball.style.bottom='38px';ball.style.fontSize='64px';
+   ball.style.transform='translateX(-50%)';ball.textContent='⚽';hint.style.display='block';
    busy=false;update();
-   if(shots===5)finish();else msg.textContent=power>=50?'⚡ POWER READY! Use special or shoot normal!':'Next penalty... charge more power 👑';
-  },1200);
- },520);
+   if(shots===5)finish();else msg.textContent=power>=50?'⚡ POWER READY! Tap power, then draw!':'Draw next shot 👑 Curve it for bonus!';
+  },1250);
+ },500);
 }
 function finish(){
- if(goals>best){best=goals;localStorage.setItem('pkUltraBest',best);document.getElementById('best').textContent=best}
+ if(goals>best){best=goals;localStorage.setItem('pkUltraBest',best);bestEl.textContent=best}
  let rank=goals===5?'👑 ULTRA KING':goals===4?'🟡 SUPER KING':goals===3?'🔥 WARRIOR KING':goals>=1?'⚽ ROOKIE':'🧤 KEEPER WINS';
- msg.textContent=rank+'! '+goals+'/5 goals • '+coins+' coins';
- document.getElementById('btns').style.display='none';
+ msg.textContent=rank+'! '+goals+'/5 • '+coins+' coins';
+ document.getElementById('powers').style.display='none';hint.style.display='none';
  let text=encodeURIComponent('I scored '+goals+'/5 on Penalty Kings Ultra Power 👑⚡ Rank: '+rank+' Can you beat me? '+location.href);
  document.getElementById('end').innerHTML='<button onclick="location.href=\'https://wa.me/?text='+text+'\'">📲 Share on WhatsApp</button><button onclick="location.reload()">🔄 Play Again</button>';
  if(goals>=3)confetti();
