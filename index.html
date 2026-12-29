@@ -26,6 +26,12 @@ body{font-family:Arial Black,Arial;background:#020617;color:#fff;text-align:cent
 .spot{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);width:135px;height:21px;background:#fff;border-radius:50%;z-index:3}
 #trail{position:absolute;inset:0;z-index:5;pointer-events:none}
 .hint{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);padding:7px 14px;border-radius:999px;font-size:12px;z-index:7;pointer-events:none;white-space:nowrap}
+.spiritBomb{position:absolute;bottom:95px;left:50%;transform:translateX(-50%) scale(0);width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 0,#7dd3fc 35%,#2563eb 70%,transparent 72%);box-shadow:0 0 60px #38bdf8,0 0 110px #2563eb;z-index:8;pointer-events:none;opacity:0}
+.spiritBomb.on{animation:spiritCharge 1.8s ease-out forwards}
+.spiritText{position:absolute;top:105px;left:50%;transform:translateX(-50%);font-size:24px;color:#fff;text-shadow:0 0 15px #38bdf8,3px 3px #000;z-index:9;pointer-events:none;opacity:0;white-space:nowrap}
+.spiritText.on{animation:spiritWords 1.8s ease-out forwards}
+@keyframes spiritCharge{0%{transform:translateX(-50%) scale(.1);opacity:0}25%{opacity:1}70%{transform:translateX(-50%) scale(1.15);opacity:1}100%{transform:translateX(-50%) scale(.55);opacity:1}}
+@keyframes spiritWords{0%{opacity:0;top:130px}30%{opacity:1}80%{opacity:1}100%{opacity:0;top:100px}}
 .msg{font-size:21px;min-height:48px;margin:10px;text-shadow:2px 2px #000}
 button{background:linear-gradient(#38bdf8,#7c3aed);color:#fff;border:3px solid #fff;padding:13px 15px;margin:5px;border-radius:15px;font-size:14px;font-weight:900;cursor:pointer}
 button:disabled{opacity:.35}
@@ -50,6 +56,8 @@ button:disabled{opacity:.35}
 <div class="keeper" id="keeper">🧍‍♂️🧤</div>
 <canvas id="trail"></canvas>
 <div class="hint" id="hint">👆 SWIPE FROM BALL TO GOAL</div>
+<div class="spiritBomb" id="spiritBomb"></div>
+<div class="spiritText" id="spiritText">🙌 SPIRIT BOMB! 🙌</div>
 <div class="spot"></div><div class="ball" id="ball">⚽</div>
 </div>
 <div class="msg" id="msg">Draw your shot, King 👑</div>
@@ -75,13 +83,8 @@ const hint=document.getElementById('hint');
 const kameBtn=document.getElementById('kameBtn');
 const ultraBtn=document.getElementById('ultraBtn');
 const spiritBtn=document.getElementById('spiritBtn');
-
-function resize(){
- canvas.width=stadium.clientWidth;
- canvas.height=stadium.clientHeight;
-}
+function resize(){canvas.width=stadium.clientWidth;canvas.height=stadium.clientHeight}
 resize();addEventListener('resize',resize);
-
 function sound(f){
  try{
   let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();
@@ -91,7 +94,6 @@ function sound(f){
   o.stop(a.currentTime+.3);
  }catch(e){}
 }
-
 function update(){
  document.getElementById('goals').textContent=goals;
  document.getElementById('shots').textContent=shots;
@@ -107,15 +109,31 @@ function update(){
   power>=50?'🟡 SUPER':power>=25?'⚡ Charging':'🧍 Base';
  stadium.classList.toggle('glow',power>=50);
 }
-
 function special(type){
  armed=type;
  if(type==='kame'){power-=50;ball.textContent='🔵⚽';msg.textContent='🔵 KAME ARMED! Draw your shot!'}
  if(type==='ultra'){power-=80;ball.textContent='🌌⚽';msg.textContent='🌌 ULTRA! Draw, keeper dives wrong!'}
- if(type==='spirit'){power=0;ball.textContent='💥⚽';msg.textContent='💥 SPIRIT BOMB! Draw and explode net!'}
+ if(type==='spirit'){
+  power=0;busy=true;ball.textContent='💥⚽';
+  msg.textContent='🙌 Charging Spirit Bomb...';
+  hint.style.display='none';
+  let sb=document.getElementById('spiritBomb');
+  let st=document.getElementById('spiritText');
+  sb.classList.remove('on');st.classList.remove('on');
+  void sb.offsetWidth;
+  sb.classList.add('on');st.classList.add('on');
+  sound(220);
+  setTimeout(function(){sound(440)},500);
+  setTimeout(function(){sound(880)},1100);
+  setTimeout(function(){
+   sb.classList.remove('on');st.classList.remove('on');
+   busy=false;update();
+   hint.style.display='block';
+   msg.textContent='💥 SPIRIT BOMB READY! Draw your shot!';
+  },1800);
+ }
  sound(1000);update();
 }
-
 let drawing=false,points=[],startTime=0;
 function pos(e){
  let r=stadium.getBoundingClientRect();
@@ -134,8 +152,7 @@ stadium.addEventListener('pointermove',function(e){
  ctx.lineWidth=7;ctx.lineCap='round';
  ctx.shadowBlur=16;ctx.shadowColor='#facc15';
  ctx.strokeStyle=armed==='spirit'?'#ef4444':armed==='kame'?'#38bdf8':armed==='ultra'?'#c084fc':'#facc15';
- ctx.beginPath();
- ctx.moveTo(points[0].x,points[0].y);
+ ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
  points.forEach(function(pt){ctx.lineTo(pt.x,pt.y)});
  ctx.stroke();
 });
@@ -220,7 +237,6 @@ function shoot(pts){
   },1200);
  },500);
 }
-
 function finish(){
  if(goals>best){
   best=goals;localStorage.setItem('pkUltraBest',best);
